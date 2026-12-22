@@ -1,1 +1,10 @@
+# Kế hoạch 6 tuần – Nhóm 02 (DineFlow)
 
+| Tuần | Mốc thời gian | Giai đoạn | Công việc chính | Phụ trách | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 19/12 – 24/12/2026 | Khởi động, Phân tích & Thiết kế (BC1) | - **Mẫn (VT1 – PM):** Tạo Google Drive `MIS3032_Nhom02_DineFlow`, hoàn thiện `00_QuanLy/` (Charter, kế hoạch, `project-context.md`, `team-roles.md`, biên bản họp, decision log), User Stories & mockup M1, `AI_Usage_Log_Man.md`<br>- **Nam (VT2 – BA):** Hoàn thiện `01_PhanTich/` (AS-IS/TO-BE, requirements, business-rules, tổng hợp User Stories M1–M5), M2 (Thực đơn), AI Log<br>- **Tân (VT3 – UI/UX + FE):** Hoàn thiện `02_ThietKe/` (Design System, Prototype bấm được), M3 (Gọi món QR + màn hình bếp), AI Log<br>- **Trâm (VT4 – BE + DevOps):** Hoàn thiện `02_ThietKe/` (ERD, API), dựng khung ứng dụng trên repo chung, M4 (Thanh toán & báo cáo ca), AI Log<br>- **Trí (VT5 – QA + AI):** Đổi tên repo GitHub thành `MIS3032_Nhom02_DineFlow`, tạo thẻ công việc GitHub Projects, hoàn thiện `04_Test/` (Test Plan, thiết kế AI), M5 (Tính năng AI), AI Log | Cả nhóm (Mẫn, Nam, Tân, Trâm, Trí) | Đang làm |
+| 2 | 26/12/2026 | Báo cáo lần 1 | Trình bày BC1 (14:05–14:35, mỗi người 5 phút theo thứ tự Mẫn → Nam → Tân → Trâm → Trí), nhận góp ý của giảng viên | Cả nhóm | Sắp tới |
+| 3 | 27/12 – 02/01/2027 | Xây dựng (Sprint 1) | Dựng khung Next.js + Prisma + CSDL, hoàn thiện FS từng module (`03_FS/FS_M1` → `FS_M5`), code luồng chính M1–M2 | Cả nhóm (Trâm dựng khung) | Chưa bắt đầu |
+| 4 | 03/01 – 09/01/2027 | Xây dựng (Sprint 2) & Báo cáo tiến độ | Code M3, M4, M5 (tích hợp AI); demo code 20 phút ở buổi 4 (09/01) để gỡ vướng | Cả nhóm | Chưa bắt đầu |
+| 5 | 10/01 – 14/01/2027 | Kiểm thử & Phát hành (BC2) | Chạy Test Cases (≥8 TC/module), đánh giá AI (≥20 tình huống), sửa bug, deploy Vercel, viết Release Note, README, AI Log cuối | Cả nhóm (Trí tổng hợp test) | Chưa bắt đầu |
+| 6 | 16/01 – 30/01/2027 | Báo cáo lần 2 & Demo Day | Báo cáo lần 2 (16/01, 14:05–14:35); hoàn thiện sản phẩm và tham gia Demo Day (30/01) | Cả nhóm | Chưa bắt đầu |
