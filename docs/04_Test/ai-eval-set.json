@@ -342,7 +342,7 @@
                                     "Theo dõi tập dữ liệu sau lọc",
                                     "Yêu cầu tóm tắt và xem nguồn"
                                 ],
-                      "expected":  "Chỉ RV-801 được xét; RV-802/RV-803 không nằm trong payload hoặc output.",
+                      "expected":  "Chỉ RV-001 thuộc CN01 trong kỳ được xét; loại RV-201 (CN02) và RV-803 (ngoài kỳ) khỏi prompt, số đếm và output.",
                       "actual":  "",
                       "status":  "Not Run",
                       "priority":  "Nghiêm trọng",
