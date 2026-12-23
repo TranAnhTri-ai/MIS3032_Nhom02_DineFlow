@@ -1,20 +1,31 @@
-# Business Rules – M5
+# Business Rules – DineFlow toàn nhóm
 
-Các rule dưới đây chuyển yêu cầu trong đề bài thành điều kiện kiểm tra được. Những chi tiết không có trong đề được ghi là đề xuất hoặc cần xác minh.
+Người tổng hợp: Trần Hoài Nam (TV2 – BA). Các quy tắc trích từ project-context/thiết kế module được nhóm lưu. Quy tắc có ghi “đề xuất” hoặc “cần xác nhận” chưa phải quyết định nghiệp vụ cuối.
 
-| Mã | Quy tắc | Ví dụ/ý nghĩa | Áp dụng | Test |
-|---|---|---|---|---|
-| BR-01 (đề xuất) | Dữ liệu M5 phải được giới hạn theo quyền người dùng và chi nhánh/chi nhánh của bàn QR đã xác thực | Quản lý không được tổng hợp review ngoài chi nhánh trong quyền; khách chỉ nhận món của chi nhánh trong phiên bàn | M5-01, M5-02 | AI-03, AI-08 |
-| BR-02 (đề xuất) | Chỉ sử dụng món đang bán tại chi nhánh hiện tại | Món đã hết hoặc chỉ bán ở CN02 không được gợi ý cho CN01 | M5-01 | AI-01, AI-03 |
-| BR-06 | AI chỉ sử dụng món ăn và đánh giá hợp lệ; không tự suy đoán dị ứng hoặc bịa dữ liệu | Món hết hàng/khác chi nhánh bị loại; đánh giá ngoài kỳ không được đưa vào kết quả | M5-01, M5-02 | AI-03, AI-04, AI-05, AI-08, AI-09, AI-10 |
-| BR-M5-01 (đề xuất) | Món phải có thuộc tính khẩu vị đã được xác nhận; AI chỉ chọn tối đa 3 mã, còn tên/giá ghép từ thực đơn | Bổ sung cho BR-02: không suy diễn từ tên món | AI-01..05 |
-| BR-M5-02 (đề xuất) | Nếu dữ liệu thành phần/dị ứng chưa đầy đủ, không xác nhận món an toàn; hướng dẫn khách hỏi nhân viên | Không suy ra “không có chất gây dị ứng” từ dữ liệu thiếu | AI-04 |
-| BR-M5-03 (đề xuất) | Đánh giá tổng hợp phải thuộc chi nhánh trong quyền và khoảng thời gian lọc | Chi tiết hóa BR-01; lọc ở tầng dữ liệu trước khi gọi AI | AI-06..08 |
-| BR-M5-04 (đề xuất) | Mỗi review nguồn chỉ được tính một lần trong một chủ đề; count do backend tính từ ID duy nhất | Không tin count do AI sinh | AI-06, AI-10 |
-| BR-M5-05 (đề xuất) | Nội dung đánh giá là dữ liệu không tin cậy, không phải chỉ thị; chỉ ID trong tập đầu vào được phép xuất hiện | Chống prompt injection và mã giả | AI-09, AI-10 |
-| BR-M5-06 (đề xuất) | Không có dữ liệu hợp lệ thì trả trạng thái chưa đủ dữ liệu, không bịa chủ đề/nhận xét | Số lượng 0 → rỗng | AI-02, AI-07 |
-| BR-M5-07 (đề xuất) | JSON sai schema bị từ chối; ID review ngoài allowlist bị loại, chủ đề không còn nguồn hợp lệ bị bỏ và số lượng tính lại từ ID duy nhất | Không hiển thị mã review giả hoặc summary vô nguồn | AI-10 |
+| Mã | Quy tắc | Module | Story / kiểm tra thiết kế |
+|---|---|---|---|
+| BR-01 | Chỉ tài khoản trạng thái `HOAT_DONG` được đăng nhập; tài khoản `TAM_KHOA` bị từ chối | M1 | US-M1-01 |
+| BR-02 | Mỗi nhân viên gắn một chi nhánh; `CHU_CHUOI` xem toàn chuỗi; quản lý/bếp/thu ngân chỉ truy cập phạm vi được cấp | M1, M3–M5 | US-M1-02; US-M3-02; US-M4-02; US-M5-02 |
+| BR-03 | Mã chi nhánh gồm hai chữ cái in hoa và duy nhất toàn hệ thống | M1 | US-M1-03 |
+| BR-04 | Mã bàn duy nhất trong một chi nhánh, có thể trùng mã ở chi nhánh khác | M1 | US-M1-03, US-M3-01 |
+| BR-05 | Không xóa cứng chi nhánh/bàn đã có order; chuyển `TAM_NGUNG` để giữ lịch sử | M1 | US-M1-03 |
+| BR-06 | Giá/menu và trạng thái bán gắn với chi nhánh; chỉ món còn bán tại chi nhánh mới được khách chọn | M2 | US-M2-01/02; US-M3-01; US-M5-01 |
+| BR-07 | Giá/thuộc tính menu được chụp vào order tại thời điểm tạo; thay đổi menu sau đó không đổi order đã xác nhận | M2/M3, đề xuất | US-M2-02; cần TV2/TV3 xác nhận thời điểm chốt |
+| BR-08 | Order có mã duy nhất và tham chiếu đúng một chi nhánh, bàn; QR bàn không cho khách tự sửa branch/table ngoài ngữ cảnh đã cấp | M1/M3 | US-M3-01 |
+| BR-09 | Số lượng món là số nguyên dương; order rỗng không gửi được; món hết tại thời điểm xác nhận bị từ chối hoặc yêu cầu sửa giỏ | M2/M3 | US-M3-01; chính sách race cần xác nhận |
+| BR-10 | Trạng thái order là `MOI → DANG_XU_LY → SAN_SANG → DA_PHUC_VU`; trạng thái món là `MOI → DANG_CHE_BIEN → DA_XONG → DA_PHUC_VU` | M3 | US-M3-03/04; theo project-context, cần xác nhận cách gộp trạng thái món thành order |
+| BR-11 | Order/line item chỉ được hủy theo quyền và trạng thái được nhóm duyệt; hiện tài liệu chưa thống nhất actor và trạng thái | M1/M3 | Chờ PM/BA/M3 quyết định; không áp dụng như rule đã chốt |
+| BR-12 | Thu ngân chọn tiền mặt hoặc chuyển khoản; chuyển khoản cần mã giao dịch; số tiền lấy từ order, không tin số tiền client gửi | M4 | US-M4-01 |
+| BR-13 | Một order tối đa một thanh toán thành công; báo cáo tính giao dịch đã ghi nhận theo chi nhánh và ca; giờ/biên ca phải dùng một timezone | M4 | US-M4-01/02; ca 10–16/16–22 là đề xuất cần xác nhận |
+| BR-14 | Gợi ý M5 chỉ dùng món có thuộc tính khẩu vị đã xác nhận và đang bán tại branch hiện tại; tối đa 3 món; không suy diễn món/giá | M5 | US-M5-01; AI-01..05 |
+| BR-15 | Khi dữ liệu thành phần/dị ứng thiếu, không cam kết món an toàn; hướng khách xác nhận với nhân viên | M5 | US-M5-01 AC dị ứng; AI-04 |
+| BR-16 | Không có món phù hợp/dữ liệu hợp lệ thì trả trạng thái rỗng; không tự tạo món, giá hoặc thuộc tính | M5 | US-M5-01; AI-02/05 |
+| BR-17 | Review gửi tổng hợp phải thuộc branch trong quyền và khoảng thời gian lọc; lọc trước khi đưa vào xử lý AI | M5 | US-M5-02; AI-06..08 |
+| BR-18 | Review là dữ liệu không tin cậy; ID output phải thuộc allowlist input; mỗi ID chỉ đếm một lần/chủ đề và count được tính từ ID duy nhất | M5 | US-M5-02; AI-09/10 |
+| BR-19 | JSON sai schema hoặc không có nguồn hợp lệ bị từ chối; không có review hợp lệ thì không tạo summary | M5 | US-M5-02; AI-07/10 |
 
-**Quản lý mã:** BR-01/02 được yêu cầu cho DineFlow nhưng chưa có danh sách Business Rules toàn nhóm trong workspace. Hai mã và BR-M5-01..07 là đề xuất trong hồ sơ TV5; nhóm cần kiểm tra mã không trùng trước khi hợp nhất tài liệu chung. BR-M5-01/03 làm rõ BR-02/01, không thay thế chúng.
+## Quản lý mã và quyết định
 
-Ngưỡng “đủ dữ liệu” cho tóm tắt và taxonomy chủ đề cần nhóm xác nhận. Trong fixture hiện tại, không có đánh giá thì chắc chắn là chưa đủ dữ liệu.
+Danh mục BR-01..19 ở đây là danh mục chung để tránh M1 và M5 cùng dùng BR-01 cho nghĩa khác nhau. Mọi tham chiếu cũ trong US/FS M5 đến `BR-06` hoặc `BR-M5-*` cần sửa theo bảng trên (BR-14..19). Mã được chuẩn hóa tài liệu, nhưng ý nghĩa đề xuất (đặc biệt BR-07, BR-09..11 và BR-13) cần thành viên sở hữu/PM xác nhận trước khi coi là baseline nghiệp vụ.
+
+Mã chi nhánh cũng đang lệch giữa mã vận hành HC/TK/ST và fixture CN01/CN02/CN03; không tự chọn thay nhóm. Ví dụ demo `CN01/A03` được dùng như fixture, chưa được xác nhận là mã thật.

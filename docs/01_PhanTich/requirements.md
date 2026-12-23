@@ -1,26 +1,44 @@
-# Danh sách Requirements – phạm vi TV5
+# Danh sách Requirements – DineFlow BC1
 
-Người phụ trách: Trần Anh Trí (TV5 – QA + AI). Phiên bản 1.0 – phục vụ báo cáo lần 1. REQ-09 và REQ-10 được gán theo đề bài; mã REQ-01..08 thuộc các module khác chưa được đặc tả tại đây.
+Người tổng hợp: Trần Hoài Nam (TV2 – BA). Mã REQ-01..10 được dùng xuyên suốt hồ sơ. Mức ưu tiên là đề xuất của nhóm, chưa phải rubric/duyệt nghiệp vụ chính thức.
 
 ## Yêu cầu chức năng
 
-| Mã | Requirement | Ưu tiên đề xuất | Module | Nguồn | User Story | Màn hình |
-|---|---|---|---|---|---|---|
-| REQ-09 | Khách chọn khẩu vị và chi nhánh; hệ thống chỉ gợi ý tối đa 3 món hợp lệ đang bán tại chi nhánh, có lý do dựa trên thuộc tính đã xác nhận | Cao | M5 | Đề bài | US-M5-01 | M5-01 |
-| REQ-10 | Quản lý xem tổng hợp đánh giá hợp lệ trong phạm vi chi nhánh/quyền và thời gian, theo chủ đề, số lượng, tóm tắt và mã nguồn | Cao | M5 | Đề bài | US-M5-02 | M5-02 |
+| Mã | Yêu cầu | Ưu tiên | Module | User Story | Màn hình/thiết kế |
+|---|---|---|---|---|---|
+| REQ-01 | Người dùng nội bộ đăng nhập và chỉ thao tác trong vai trò/phạm vi chi nhánh được cấp; chủ chuỗi xem phạm vi toàn chuỗi | Cao | M1 | US-M1-01, US-M1-02 | M1-01, M1-02; API/auth đề xuất |
+| REQ-02 | Quản lý chi nhánh, bàn và QR; QR xác định đúng một bàn thuộc đúng chi nhánh | Cao | M1 | US-M1-03 | M1-03, M1-04; ERD |
+| REQ-03 | Quản lý danh mục/món, mô tả, giá, thuộc tính và trạng thái còn/hết theo chi nhánh | Cao | M2 | US-M2-01, US-M2-02 | M2-01, M2-02 |
+| REQ-04 | Khách xem menu, chọn món/số lượng/ghi chú, xác nhận order gắn bàn; bếp nhận đúng order và cập nhật trạng thái | Cao | M3 | US-M3-01, US-M3-02 | M3-01..05 |
+| REQ-05 | Nhân viên bếp chỉ xử lý order cùng chi nhánh; giao diện thể hiện trạng thái rỗng/lỗi và dữ liệu món rõ | Cao | M3 | US-M3-02 | M3-04, M3-05 |
+| REQ-06 | Thu ngân ghi nhận thanh toán tiền mặt hoặc chuyển khoản cho order, với số tiền lấy từ tổng order | Cao | M4 | US-M4-01 | M4-01; ERD/API đề xuất |
+| REQ-07 | Mỗi order chỉ ghi nhận một thanh toán; báo cáo doanh thu/số order theo ca và chi nhánh dựa trên payment đã ghi nhận | Cao | M4 | US-M4-02 | M4-02; ERD/API đề xuất |
+| REQ-08 | Quản lý xem/tổng hợp đánh giá đúng phạm vi chi nhánh và kỳ, kèm chủ đề, số lượng, tóm tắt và ID nguồn | Cao | M5 | US-M5-02 | M5-02; FS M5 |
+| REQ-09 | Khách nhận tối đa ba gợi ý món đang bán tại chi nhánh hiện hành, dựa trên khẩu vị/thuộc tính có trong dữ liệu | Cao | M5 | US-M5-01 | M5-01; FS M5 |
+| REQ-10 | Mọi dữ liệu order, menu, payment và review được giới hạn theo branch/role; lỗi thao tác được trình bày mà không làm mất dữ liệu nhập | Cao | M1–M5 | US-M1-02, US-M3-01, US-M4-01, US-M5-02 | Tất cả màn hình; thiết kế quyền/API |
 
 ## Yêu cầu phi chức năng đề xuất
 
 | Mã | Yêu cầu | Cách kiểm tra dự kiến | Trạng thái |
 |---|---|---|---|
-| NFR-M5-01 | Kết quả máy đọc được theo schema; dữ liệu hiển thị lấy từ nguồn chuẩn | Kiểm tra schema và đối chiếu dữ liệu | Đề xuất |
-| NFR-M5-02 | Lỗi/timeout AI không làm mất luồng; hiển thị trạng thái lỗi hoặc fallback xác định | Kiểm thử lỗi dịch vụ | Đề xuất |
-| NFR-M5-03 | Đánh giá gửi cho AI đã loại thông tin nhận dạng cá nhân | Review payload và kiểm thử dữ liệu | Đề xuất; cần xác minh chính sách |
-| NFR-M5-04 | M5-01 chỉ trả tối đa 3 mã món trong tập đủ điều kiện | Kiểm tra hậu điều kiện | Đề xuất |
+| NFR-01 | Giao diện tiếng Việt có dấu; chữ thân tối thiểu 16px, nút/điều khiển tối thiểu 44px | Review design system và viewport | Đề xuất theo Design System M3 |
+| NFR-02 | Khách dùng điện thoại; bếp/nhân viên dùng tablet/desktop; mỗi màn có trạng thái tải/rỗng/lỗi phù hợp | Review prototype responsive và thao tác | Thiết kế BC1; chưa xác minh browser |
+| NFR-03 | API nội bộ kiểm tra role/branch ở server; lỗi thống nhất dạng `{ "loi": "..." }` | Review hợp đồng API/thiết kế | Đề xuất từ project-context |
+| NFR-04 | AI chỉ nhận tập dữ liệu đã lọc; kết quả phải qua schema/allowlist; không gọi dịch vụ AI thật trong BC1 | Review FS và prototype mock | Thiết kế; chưa chạy |
 
-## Truy vết TV5
+## Truy vết
 
-| REQ | User Story | Màn hình | Business Rule | Tình huống AI | Trạng thái |
-|---|---|---|---|---|---|
-| REQ-09 | US-M5-01 | M5-01 | BR-01 (đề xuất), BR-02 (đề xuất), BR-06, BR-M5-01..02 | AI-01..05 | Thiết kế; Not Run |
-| REQ-10 | US-M5-02 | M5-02 | BR-01 (đề xuất), BR-06, BR-M5-03..07 | AI-06..10 | Thiết kế; Not Run |
+| REQ | BR liên quan | Story/AC | Prototype | Trạng thái BC1 |
+|---|---|---|---|---|
+| REQ-01 | BR-01, BR-02 | US-M1-01/02 | M1-01/02 | Thiết kế cần hoàn thiện prototype |
+| REQ-02 | BR-03..05 | US-M1-03 | M1-03/04 | Thiết kế cần hoàn thiện prototype |
+| REQ-03 | BR-06/07 | US-M2-01/02 | M2-01/02 | Thiết kế cần hoàn thiện prototype |
+| REQ-04 | BR-08..11 | US-M3-01..04 | M3-01..04 | FS M3 có; prototype gộp màn hình ở tab M3 |
+| REQ-05 | BR-02, BR-10/11 | US-M3-03/04 | M3-03/04 | FS M3 có; prototype gộp màn hình ở tab M3 |
+| REQ-06 | BR-12/13 | US-M4-01 | M4-01 | ERD/API/FS có; prototype cần hoàn thiện |
+| REQ-07 | BR-02/13 | US-M4-02 | M4-02 | ERD/API có; biên ca cần PM/BA xác nhận |
+| REQ-08 | BR-02, BR-15..19 | US-M5-02 | M5-02 | Có design/prototype mô phỏng; AI Not Run |
+| REQ-09 | BR-02, BR-14..16 | US-M5-01 | M5-01 | Có design/prototype mô phỏng; AI Not Run |
+| REQ-10 | BR-01..19 | AC phân quyền/error theo story | Tất cả | Đề xuất liên module; cần BA/PM xác nhận |
+
+REQ-10 gom nguyên tắc liên module để trace; BA cần xác nhận mã/diễn đạt trước khi coi là requirement được nhóm duyệt. Không tạo test result BC2 trong tài liệu này.

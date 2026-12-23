@@ -4,7 +4,7 @@
 |---|---|
 | Người viết | Trần Anh Trí (TV5 – QA + AI) |
 | Phiên bản | 1.0 – báo cáo lần 1 (thiết kế đề xuất) |
-| Truy vết | REQ-09, REQ-10; US-M5-01, US-M5-02; BR-01/02 (đề xuất), BR-06, BR-M5-01..07 |
+| Truy vết | REQ-08, REQ-09; US-M5-01, US-M5-02; BR-02, BR-14..19 |
 | Màn hình | M5-01 khách; M5-02 quản lý |
 | Trạng thái | Chưa tích hợp API, chưa chạy đánh giá AI |
 

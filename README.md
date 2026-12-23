@@ -7,7 +7,7 @@ Bộ tài liệu cá nhân của Trần Anh Trí, module M5, phục vụ báo c�
 1. `docs/07_BaoCao/doi-chieu-washgo.md` – cách dùng mẫu và danh mục đầu ra.
 2. `docs/07_BaoCao/nghien-cuu-bai-toan.md` – bối cảnh, phạm vi, dữ kiện và giả định.
 3. `docs/01_PhanTich/requirements.md`, `business-rules.md`, `user-stories.md` – yêu cầu M5 và truy vết.
-4. `docs/02_ThietKe/FS_M5_AI.md` – luồng AI, prompt, JSON và guardrail.
+4. `docs/03_FS/FS_M5_AI.md` – luồng AI, prompt, JSON và guardrail (mức thiết kế tham khảo, không triển khai BC1).
 5. `docs/04_Test/test-plan.md` và `ai-eval-set.json` – kế hoạch, 10 tình huống dự kiến.
 6. `prototype/index.html` – demo hai màn hình M5.
 7. `docs/06_AI_Log/AI_Usage_Log_Tri.md` – nhật ký hỗ trợ AI; cần Trí xác nhận phần tự đánh giá.
@@ -16,13 +16,13 @@ Bộ tài liệu cá nhân của Trần Anh Trí, module M5, phục vụ báo c�
 
 ## Mở prototype
 
-Mở `prototype/index.html` trực tiếp bằng Chrome hoặc Edge. Chuyển tab **Khách – M5-01** / **Quản lý – M5-02**. M5-01 mô phỏng ngữ cảnh QR CN01/bàn A03; dropdown chi nhánh chỉ đổi fixture trình diễn. Các nút chạy bằng JavaScript cục bộ; không có API AI, menu thật hoặc dữ liệu khách thật. M5-01 có khẩu vị/sở thích, gợi ý/rỗng/lỗi/dị ứng và thêm giỏ. M5-02 có filter branch/kỳ, tổng hợp, thiếu dữ liệu, lỗi và mở nội dung review nguồn.
+Mở `prototype/index.html` trực tiếp bằng Chrome hoặc Edge. Chọn tab M1–M5 để xem đăng nhập/quyền/bàn, menu, gọi món/bếp, thanh toán/báo cáo và hai luồng AI. JavaScript dùng fixture cục bộ; không có xác thực, API, backend, database, thanh toán hay AI thật. Đây là prototype BC1, không phải bản phát hành.
 
 ## Ranh giới và trạng thái
 
 - REQ-09 / US-M5-01 / M5-01: gợi ý món theo khẩu vị.
-- REQ-10 / US-M5-02 / M5-02: tóm tắt đánh giá theo chủ đề.
-- BR-06: chỉ dùng món/đánh giá hợp lệ; AI không tự tạo món, giá, thành phần hoặc nhận xét.
+- REQ-08 / US-M5-02 / M5-02: tóm tắt đánh giá theo chủ đề.
+- BR-14..19: quy tắc M5 về món/review hợp lệ, dị ứng, nguồn, allowlist và dữ liệu rỗng; xem `docs/01_PhanTich/business-rules.md`.
 - Test Plan là kế hoạch phiên bản 1, không phải báo cáo hoàn tất. Mười tình huống đang `Not Run`.
 - Các số liệu mẫu, đánh giá và kết quả prototype đều là dữ liệu mô phỏng. Không có phỏng vấn, họp hoặc chạy đánh giá AI thật nào được khẳng định.
 

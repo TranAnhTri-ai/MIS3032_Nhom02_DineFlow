@@ -40,7 +40,7 @@ Tại thư mục `WashGo/`, có README và package.json. Không tìm thấy ở 
 | WashGo TV5 | DineFlow TV5 |
 |---|---|
 | project-context và requirement/BR/US chung | `00_QuanLy/project-context.md`, `project-scope.md`, `01_PhanTich/requirements.md`, `business-rules.md`, `user-stories.md` |
-| `03_FS/FS_M5_TroLyAI.md` | `02_ThietKe/FS_M5_AI.md` – mức phân tích/thiết kế BC1 |
+| `03_FS/FS_M5_TroLyAI.md` | `03_FS/FS_M5_AI.md` – mức phân tích/thiết kế BC1 |
 | `02_ThietKe/prototype.md`, màn hình `/tro-ly` | `02_ThietKe/prototype.md`, `prototype/index.html` – M5-01 và M5-02 mô phỏng |
 | `04_Test/test-plan.md` | `04_Test/test-plan.md` – M1–M5 |
 | `ai-eval-set.json`, result | `ai-eval-set.json` đúng 10 case; `ai-eval-result.md` Not Run |
@@ -65,14 +65,14 @@ Tình trạng được đánh giá theo yêu cầu báo cáo lần 1 TV5. “Đ�
 | 10 | `WashGo/docs/01_PhanTich/quy-trinh-AS-IS-TO-BE.md` | Mô tả quy trình nghiệp vụ toàn hệ thống | BA; BC1 | `DineFlow/docs/07_BaoCao/nghien-cuu-bai-toan.md` | Đã có và phù hợp theo phạm vi M5 | Không tự mô tả chi tiết luồng M1–M4 ngoài dữ kiện đề | P1 |
 | 11 | `WashGo/docs/02_ThietKe/ERD.md`, `API.md`, `kien-truc.md` | CSDL, API, kiến trúc toàn hệ thống | VT4; BC1 | Chưa có artifact chung tương ứng trong DineFlow | Không thuộc phạm vi thiết kế chung TV5 | Đề xuất API M5 và xin TV4 rà soát; không tạo ERD/API chung thay TV4 | P2 |
 | 12 | `WashGo/docs/02_ThietKe/prototype.md` | Prompt, danh sách màn hình và góp ý prototype | VT3; BC1 | `DineFlow/docs/02_ThietKe/prototype.md` | Đã có nhưng cần sửa | Ghi đầy đủ tương tác, mock data, QR/table context | P1 |
-| 13 | `WashGo/docs/03_FS/FS_M5_TroLyAI.md` | Mục tiêu, UI, pipeline, prompt, guardrail, fallback, evaluation | VT5; chi tiết chủ yếu BC2 | `DineFlow/docs/02_ThietKe/FS_M5_AI.md` | Đã có và phù hợp cho BC1 | Route/API đề xuất còn chờ TV4 review; chưa coi là FS triển khai | P1 |
+| 13 | `WashGo/docs/03_FS/FS_M5_TroLyAI.md` | Mục tiêu, UI, pipeline, prompt, guardrail, fallback, evaluation | VT5; chi tiết chủ yếu BC2 | `DineFlow/docs/03_FS/FS_M5_AI.md` | Đã có và phù hợp cho BC1 | Route/API đề xuất còn chờ TV4 review; chưa coi là FS triển khai | P1 |
 | 14 | `WashGo/docs/03_FS/FS_M1..M4_*.md` | Đặc tả module của thành viên khác | VT1–VT4; BC2 | Không tạo FS M1–M4 | Không thuộc phạm vi TV5 | Test Plan chỉ nêu coverage liên module | P3 |
 | 15 | `WashGo/docs/04_Test/test-plan.md` | Scope, loại test, môi trường, lỗi, exit criteria | VT5 QA; khung BC1, cập nhật BC2 | `DineFlow/docs/04_Test/test-plan.md` | Đã có và phù hợp cho BC1 | Môi trường/role/chi tiết transaction cần nhóm xác nhận trước khi chạy | P1 |
 | 16 | `WashGo/docs/04_Test/test-cases.xlsx` | Test case có mã, module, actor, steps, data, expected/actual/status/evidence/date | VT5 QA và từng TV; BC2 | `DineFlow/docs/04_Test/ai-eval-set.json` | Đã có và phù hợp về cấu trúc | Kết quả/ngày/evidence còn rỗng vì Not Run | P1 |
 | 17 | `WashGo/docs/04_Test/ai-eval-set.json` | Dataset cố định tình huống AI | VT5; thiết kế BC1, chạy BC2 | `DineFlow/docs/04_Test/ai-eval-set.json` | Đã có và phù hợp sau sửa | Giữ đúng 10 case, đồng bộ fixture và Not Run | P1 |
 | 18 | `WashGo/docs/04_Test/ai-eval-result.md`, `test-report.md`, `bug-list.md` | Kết quả chạy/bugs/retest thật | VT5 QA; BC2 | `DineFlow/docs/04_Test/ai-eval-result.md` | Dành cho báo cáo lần 2 (giữ mẫu Not Run) | Không ghi result/bug giả; cập nhật khi có run thật | P3 |
 | 19 | `WashGo/docs/04_Test/bang-chung/*`, `tests/troLy.test.ts`, các test còn lại | Output chạy thật và regression/unit tests | VT5 + nhóm; BC2 | `DineFlow/docs/07_BaoCao/danh-muc-bang-chung.md` | Chưa có, cần thu thập sau | Hiện chưa có source/backend để chạy unit/API; checklist nêu giới hạn | P3 |
-| 20 | `WashGo/src/lib/ai/*`, `src/app/api/ai/chat/route.ts` | Rule extraction, LLM, hậu kiểm, DB, endpoint | VT5 AI; BC2 | `DineFlow/docs/02_ThietKe/FS_M5_AI.md` | Đã có ở mức thiết kế | Đề xuất API; không port code giặt là | P1 |
+| 20 | `WashGo/src/lib/ai/*`, `src/app/api/ai/chat/route.ts` | Rule extraction, LLM, hậu kiểm, DB, endpoint | VT5 AI; BC2 | `DineFlow/docs/03_FS/FS_M5_AI.md` | Đã có ở mức thiết kế | Đề xuất API; không port code giặt là | P1 |
 | 21 | `WashGo/src/app/tro-ly/page.tsx`, `docs/05_Release/hinh/*` | Chat UI và ảnh bản chạy thật | VT3/VT5; BC2 | `DineFlow/prototype/index.html` | Đã có prototype; chưa có ảnh bằng chứng browser | Hoàn thiện UI M5; giữ mock label, chụp ảnh sau xác nhận thủ công | P1 |
 | 22 | `WashGo/package.json`, `vitest.config.ts` (thực tế không tìm thấy tại WashGo), `scripts/ai-eval.ts` | Lệnh chạy, cấu hình test, evaluator | VT4/VT5; BC2 | Không có runtime config DineFlow ở BC1 | Chưa có, không cần cho prototype BC1 | Không sao chép package/config; chưa có evaluator thực thi | P3 |
 | 23 | `WashGo/docs/05_Release/release-note.md`, `user-guide.md` | Hướng dẫn và nội dung phát hành có ảnh thật | PM/VT4/VT3; BC2 | `DineFlow/docs/05_Release/README.md` | Dành cho báo cáo lần 2 | Giữ khung; không gọi prototype là bản release | P3 |
@@ -85,7 +85,7 @@ Tình trạng được đánh giá theo yêu cầu báo cáo lần 1 TV5. “Đ�
 
 | Tệp thực tế WashGo | Mục đích trong mẫu | Vai trò/giai đoạn | Artifact DineFlow tương ứng | Trạng thái / bước tiếp |
 |---|---|---|---|---|
-| `src/lib/ai/types.ts` | Kiểu input/output và hợp đồng dữ liệu trợ lý | VT5 AI; BC2 | `docs/02_ThietKe/FS_M5_AI.md` – JSON schemas | Thiết kế có; type code chưa thuộc BC1 |
+| `src/lib/ai/types.ts` | Kiểu input/output và hợp đồng dữ liệu trợ lý | VT5 AI; BC2 | `docs/03_FS/FS_M5_AI.md` – JSON schemas | Thiết kế có; type code chưa thuộc BC1 |
 | `src/lib/ai/phanTich.ts` | Tiền xử lý câu hỏi bằng quy tắc | VT5 AI; BC2 | FS M5-01/02 – filter/normalize trước model | Chuyển phương pháp, không sao chép logic giặt là |
 | `src/lib/ai/quyTac.ts` | Tạo câu trả lời quy tắc/fallback | VT5 AI; BC2 | FS M5 – `NO_MATCH`, insufficient/error behavior | Fallback DineFlow cần nhóm xác nhận trước implement |
 | `src/lib/ai/llm.ts` | System prompt, đóng gói dữ liệu, parse JSON, timeout | VT5 AI; BC2 | System Prompt + schema + timeout ở FS M5 | Prototype không gọi LLM |

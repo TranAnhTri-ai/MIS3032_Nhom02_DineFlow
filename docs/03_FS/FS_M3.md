@@ -60,11 +60,11 @@ Nhân viên bếp có thể chuyển trạng thái theo luồng hợp lệ Mới
 ```json
 {
   "orderId": "DF-0001",
-  "status": "NEW",
+  "trangThai": "MOI",
   "createdAt": "2026-12-21T12:00:00Z"
 }
 ```
-**Order status values:** NEW, PREPARING, COMPLETED.
+**State machine đồng bộ project-context:** trạng thái order `MOI → DANG_XU_LY → SAN_SANG → DA_PHUC_VU`; trạng thái món `MOI → DANG_CHE_BIEN → DA_XONG → DA_PHUC_VU`. Các mã trong tài liệu là thiết kế nghiệp vụ BC1, không phải API đã triển khai. Hủy order chỉ khi `MOI`; actor hủy cần PM/BA chốt vì context hiện ghi là giả định.
 
 ## 7. Giao diện
 - Customer: Menu, chi tiết món (có thể là modal), giỏ hàng, xác nhận, theo dõi đơn.

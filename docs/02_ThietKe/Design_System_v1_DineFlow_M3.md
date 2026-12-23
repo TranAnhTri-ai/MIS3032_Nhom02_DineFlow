@@ -36,6 +36,14 @@ Màu trạng thái đơn: Mới màu cam nhạt, Đang chế biến xanh dương
 | Thông báo | `.bao-ok`, `.bao-loi` | Đặt đầu vùng nội dung, sau thao tác thành công  hoặc thất bại |
 | Nhãn trạng thái | `.nhan .tt-*` | Bo tròn, chữ 13px đậm |
 | Tab lọc | `.tab` | Nút bo tròn, tab đang chọn tô màu cam; dùng để lọc đơn Mới, Đang chế biên, Hoàn thành |
+| Bảng dữ liệu | `table`, `.bang-du-lieu` | Tiêu đề nền cam nhạt, chữ đậm; viền dòng rõ; padding tối thiểu 10px; trên mobile cuộn ngang hoặc chuyển thành thẻ; trạng thái không chỉ phân biệt bằng màu |
+
+## Biểu mẫu
+
+- Mỗi input/select có label nhìn thấy được; placeholder không thay label.
+- Trường bắt buộc được ghi rõ; lỗi đặt ngay dưới trường và mô tả cách sửa.
+- Nút lưu/gửi đặt gần nội dung cần xác nhận; trạng thái disabled/loading rõ ràng khi thao tác đang xử lý.
+- Form xác nhận order hiển thị món, số lượng, ghi chú và tổng trước khi gửi; màn bếp dùng cấu trúc dòng dễ quét ở khoảng cách thao tác.
 
 ## Trạng thái màn hình bắt buộc
 
