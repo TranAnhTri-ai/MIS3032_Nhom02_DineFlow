@@ -4,7 +4,7 @@
 
 ## 1. Vai trò
 
-TV5 phụ trách QA cấp hệ thống và thiết kế AI cho M5. Phần việc gồm làm rõ requirement/AC M5, business rule, thiết kế hai luồng AI, Test Plan chung, mười tình huống đánh giá và prototype hai màn hình. TV5 không thay đặc tả/nghiệp vụ của M1–M4.
+TV5 phụ trách QA cấp hệ thống và thiết kế AI cho M5. Phần việc gồm làm rõ requirement/AC M5, business rule, thiết kế hai luồng AI, Test Plan chung, mười tình huống đánh giá và prototype chung M1–M5. TV5 không thay đặc tả/nghiệp vụ của M1–M4.
 
 ## 2. Hiểu bài toán
 
@@ -13,12 +13,12 @@ Theo đề bài, khách chọn món mất thời gian vì khó tìm món hợp k
 ## 3. User Stories và truy vết
 
 - **US-M5-01 / REQ-09 / M5-01:** gợi ý theo khẩu vị. AC: có món thì tối đa ba món hợp lệ kèm lý do; không có thì rỗng; loại món hết/khác chi nhánh; thiếu dữ liệu dị ứng thì không cam kết an toàn; không bịa món.
-- **US-M5-02 / REQ-10 / M5-02:** tổng hợp review. AC: 4 phản hồi với 3 ý kiến chờ lâu tạo chủ đề count 3 và ID nguồn; kỳ rỗng không sinh nhận xét; loại dữ liệu sai branch/kỳ; từ chối injection/JSON/ID lỗi.
-- **BR-01/02** là mã đề xuất cần nhóm rà soát trùng; **BR-06** áp dụng xuyên suốt: chỉ dữ liệu hợp lệ, không suy đoán dị ứng hoặc bịa dữ liệu.
+- **US-M5-02 / REQ-08 / M5-02:** tổng hợp review. AC: 4 phản hồi với 3 ý kiến chờ lâu tạo chủ đề count 3 và ID nguồn; kỳ rỗng không sinh nhận xét; loại dữ liệu sai branch/kỳ; từ chối injection/JSON/ID lỗi.
+- **BR-02, BR-14..19** được quản lý trong danh mục BR chung; các rule đề xuất chờ nhóm xác nhận.
 
 ## 4. Thiết kế AI
 
-M5-01 lọc menu ở backend, gửi allowlist và thuộc tính đã xác nhận, nhận mã/lý do, hậu kiểm mã và ghép tên/giá từ menu. M5-02 xác thực quyền và lọc trước, loại PII, gửi review như dữ liệu không tin cậy, kiểm tra ID đầu ra và tự đếm ID duy nhất. JSON sai/timeout đi fallback đã duyệt hoặc thông báo lỗi. Prompt và ví dụ nằm trong `02_ThietKe/FS_M5_AI.md`.
+M5-01 lọc menu ở backend, gửi allowlist và thuộc tính đã xác nhận, nhận mã/lý do, hậu kiểm mã và ghép tên/giá từ menu. M5-02 xác thực quyền và lọc trước, loại PII, gửi review như dữ liệu không tin cậy, kiểm tra ID đầu ra và tự đếm ID duy nhất. JSON sai/timeout đi fallback đã duyệt hoặc thông báo lỗi. Prompt và ví dụ nằm trong `03_FS/FS_M5_AI.md`.
 
 ## 5. QA/Test Plan và AI Evaluation
 
@@ -26,7 +26,7 @@ Test Plan phủ M1–M5, chức năng, tích hợp QR→bếp→thanh toán→ca
 
 ## 6. Prototype
 
-`prototype/index.html` có tab M5-01 và M5-02, ngữ cảnh QR/bàn A03, thẻ món có minh họa biểu tượng, dữ liệu mô phỏng, trạng thái xử lý/rỗng/lỗi, thao tác thêm giỏ, bộ lọc và mở nội dung nguồn. Prototype không gọi AI/API thật. Trải nghiệm và độ phù hợp nghiệp vụ cần sinh viên/nhóm xác nhận.
+`prototype/index.html` có các tab M1–M5, ngữ cảnh QR/bàn A03, thẻ món có minh họa biểu tượng, dữ liệu mô phỏng, trạng thái xử lý/rỗng/lỗi, thao tác thêm giỏ, bộ lọc và mở nội dung nguồn. Prototype không gọi AI/API thật. Trải nghiệm và độ phù hợp nghiệp vụ cần sinh viên/nhóm xác nhận.
 
 ## 7. Sử dụng AI
 
@@ -38,4 +38,4 @@ Hồ sơ BC1 xác định được hai luồng M5 và một chiến lược ki�
 
 ## Thứ tự mở khi báo cáo
 
-Đối chiếu mẫu → nghiên cứu bài toán → requirements/BR/US → FS AI → Test Plan/eval set → prototype hai màn hình → checklist nghiệm thu → AI Usage Log → kịch bản trình bày.
+Đối chiếu mẫu → nghiên cứu bài toán → requirements/BR/US → FS AI → Test Plan/eval set → prototype chung M1–M5 → checklist nghiệm thu → AI Usage Log → kịch bản trình bày.

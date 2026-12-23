@@ -32,7 +32,7 @@ Lợi ích kỳ vọng: rút ngắn thời gian khám phá menu, giúp khách ch
 | Nội dung | Nguồn/trạng thái |
 |---|---|
 | Chuỗi 3 chi nhánh, dùng phiếu giấy, module hệ thống và hai vấn đề M5 | Thông tin nêu trực tiếp trong đề bài |
-| REQ-09/10, màn hình M5-01/02, AC, input/output kỳ vọng, BR-06, 10 tình huống | Thông tin nêu trực tiếp trong đề bài |
+| REQ-08/09, màn hình M5-01/02, AC, input/output kỳ vọng, BR-14..19, 10 tình huống | Yêu cầu M5 được phân rã từ đề bài; chi tiết BR/AC là thiết kế nhóm |
 | Bốn review, ba review nói chờ lâu; chi nhánh 1 | Fixture giả lập theo AC, không phải dữ liệu thật |
 | Menu, tên món/giá, review RV-xxx, chủ đề, UI demo | Dữ liệu mô phỏng để minh họa, chưa xác nhận nghiệp vụ |
 | Vai trò quản lý chỉ xem chi nhánh được cấp; PII policy; ngưỡng đủ dữ liệu; SLA/fallback; taxonomy khẩu vị | Giả định/đề xuất thiết kế, cần nhóm/giảng viên xác minh |

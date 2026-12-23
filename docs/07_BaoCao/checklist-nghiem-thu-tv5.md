@@ -6,8 +6,8 @@ Ngày rà soát: 21/12/2026. Checklist này ghi bằng chứng đã quan sát tr
 |---:|---|---|---|
 | 1 | Dự án DineFlow hiện có được giữ nguyên, đủ 8 thư mục docs | Đã xác minh tĩnh | Workspace có 24 file; `docs/00_QuanLy` đến `docs/07_BaoCao` đều tồn tại |
 | 2 | Đã rà soát 24 file DineFlow hiện có và đối chiếu mẫu WashGo liên quan | Đã rà soát tài liệu | `doi-chieu-washgo.md`; đối chiếu README, cấu trúc, REQ/BR/US, FS M5, prototype, Test Plan, AI eval, workbook test case và AI Log |
-| 3 | Mã REQ-09/10 → US-M5-01/02 → M5-01/02 thống nhất | Đã xác minh tĩnh | `requirements.md`, `user-stories.md`, `FS_M5_AI.md`, `test-plan.md`, `ai-eval-set.json` |
-| 4 | BR-01/02 đề xuất, BR-06 và BR-M5 được truy tới case liên quan | Đã xác minh tĩnh; cần nhóm xác nhận mã | `business-rules.md`; BR-01/02 là đề xuất, chưa có toàn bộ rule nhóm để kiểm tra trùng mã |
+| 3 | Mã REQ-09/08 → US-M5-01/02 → M5-01/02 thống nhất | Đã xác minh tĩnh | `requirements.md`, `user-stories.md`, `FS_M5_AI.md`, `test-plan.md`, `ai-eval-set.json` |
+| 4 | BR-02 và BR-14..19 được truy tới case liên quan | Đã xác minh tĩnh; cần nhóm xác nhận mã | `business-rules.md`; BR M5 dùng mã chung BR-14..19; vẫn cần nhóm xác nhận rule đề xuất |
 | 5 | Bộ AI evaluation đủ 10 ID, tiêu chí chấm và trường mẫu; actual/evidence/date rỗng, Not Run | Đã xác minh bằng JSON parse | `ai-eval-set.json`; count=10, AI-01..10, assessment_criteria đủ |
 | 6 | Món M5-01 nhất quán giữa AC, prompt/example, evaluation và prototype | Đã rà soát tĩnh | CN01: MON-101 Mì xào bò 65.000đ, MON-102 Cơm gà nướng 59.000đ, MON-103 Trà tắc 25.000đ; prototype minh họa bằng emoji, không phải ảnh món thật |
 | 7 | Review M5-02 nhất quán ở fixture chính | Đã rà soát tĩnh | RV-001..RV-003 nói chờ lâu, RV-004 không gian; AI-06 và prototype CN01/12-2026 cho count 3 + 1 |
