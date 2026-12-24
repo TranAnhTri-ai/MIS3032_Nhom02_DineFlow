@@ -1,12 +1,6 @@
 # Quy trình AS-IS và TO-BE – DineFlow
 
-Người phụ trách: Trần Hoài Nam (TV2 – BA). Phạm vi BC1. Bối cảnh có trong đề bài: ba chi nhánh, nhận món bằng giấy, bếp thường làm nhầm món. Mọi chi tiết khác được đánh dấu giả định hoặc cần xác nhận.
-
-## AS-IS – Gọi món bằng giấy
-
-# Quy trình AS-IS và TO-BE – DineFlow
-
-Người phụ trách: Trần Hoài Nam (TV2 – BA). Phạm vi BC1. Bối cảnh có trong đề bài: ba chi nhánh, nhận món bằng giấy, bếp thường làm nhầm món. Mọi chi tiết khác được đánh dấu giả định hoặc cần xác nhận.
+Người phụ trách: Trần Hoài Nam (VT2 – BA, M2). Phạm vi BC1. Bối cảnh có trong đề bài: ba chi nhánh, nhận món bằng giấy, bếp thường làm nhầm món. Mọi chi tiết khác được đánh dấu giả định hoặc cần xác nhận.
 
 ## AS-IS – Gọi món bằng giấy
 
@@ -21,7 +15,6 @@ flowchart LR
   F -- Có --> H[Phục vụ món]
   H --> I[Thu ngân nhận thanh toán]
   I --> J[Quản lý tổng hợp cuối ca]
-
 
 Bước|	Vấn đề theo bối cảnh |	Hệ quả
 B–D	| Thông tin được ghi và chuyển bằng giấy |	Có thể thiếu/sai ghi chú hoặc chậm tới bếp
