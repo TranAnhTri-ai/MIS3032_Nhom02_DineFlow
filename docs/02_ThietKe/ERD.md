@@ -1,6 +1,6 @@
 # THIẾT KẾ CƠ SỞ DỮ LIỆU (ERD) – MODULE M4: THANH TOÁN VÀ BÁO CÁO CA
 
-**Người viết:** Phan Quế Trâm (TV4 – Backend + DevOps)
+**Người viết:** Phan Quế Trâm (VT4 – Backend + DevOps)
 
 **Lưu ý:** Schema chung của DineFlow là nguồn dữ liệu chính thức. Các bảng và trường được đề cập dưới đây cần được đối chiếu với schema thực tế trước khi triển khai.
 
