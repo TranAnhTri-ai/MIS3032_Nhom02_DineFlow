@@ -1,6 +1,6 @@
 # TÀI LIỆU API – MODULE M4 THANH TOÁN VÀ BÁO CÁO CA
 
-**Người viết:** Phan Quế Trâm (TV4 – Backend + DevOps)
+**Người viết:** Phan Quế Trâm (VT4 – Backend + DevOps)
 
 Mọi API trả về JSON. Lỗi luôn có dạng `{ "loi": "<thông báo tiếng Việt>" }` với mã HTTP 400 (dữ liệu sai), 401 (chưa đăng nhập), 403 (không có quyền), 404 (không tìm thấy), 409 (xung đột nghiệp vụ), 500 (lỗi hệ thống). API nội bộ cần cookie `dineflow_session` từ đăng nhập.
 
