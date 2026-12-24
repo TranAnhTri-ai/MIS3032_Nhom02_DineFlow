@@ -21,7 +21,7 @@ B–D	| Thông tin được ghi và chuyển bằng giấy |	Có thể thiếu/s
 E–G	| Bếp thường làm nhầm món (dữ kiện đề bài)	|Phải hỏi lại hoặc làm lại
 I–J	| Thu tiền và tổng hợp ca	| Dữ liệu doanh thu cần gắn đúng đơn, chi nhánh và ca
 ## TO-BE – Thiết kế đề xuất
-
+```mermaid
 flowchart LR
   A[M1: cấu hình chi nhánh, bàn, QR và quyền] --> B[M2: quản lý menu, giá, trạng thái bán và thuộc tính]
   B --> C[M3: khách quét QR đã gắn bàn]
