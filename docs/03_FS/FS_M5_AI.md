@@ -128,7 +128,7 @@ Mã lỗi cụ thể chưa thống nhất; cần phân biệt dữ liệu sai, c
 
 ### Ví dụ JSON mô phỏng – M5-01
 
-Fixture dưới đây theo prototype (`HC/A03` và menu HC), không đồng nghĩa với mã vận hành đã được nhóm xác nhận.
+Fixture dưới đây theo prototype tại `HC/A03`; mã chi nhánh theo quy ước HC/TK/ST của nhóm, còn bàn và menu là dữ liệu mô phỏng.
 
 ```json
 {

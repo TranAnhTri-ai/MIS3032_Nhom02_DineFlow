@@ -40,9 +40,9 @@ Xác minh các luồng chức năng chính M1–M5, tích hợp QR→đơn→b�
 
 ## 5. Luồng tích hợp mẫu
 
-Khách tại bàn A03, chi nhánh 1, quét QR và gọi 2 Mì xào bò giá 65.000 đồng/món, 1 Trà tắc giá 25.000 đồng. Kỳ vọng phép tính: `2 × 65.000 + 1 × 25.000 = 155.000 đồng`. Đơn được chuyển đến bếp, sau đó thu ngân thanh toán và doanh thu được ghi nhận đúng ca.
+Khách tại chi nhánh HC, bàn A03, quét QR và gọi 2 Mì xào bò giá 65.000 đồng/món, 1 Trà tắc giá 25.000 đồng. Kỳ vọng phép tính: `2 × 65.000 + 1 × 25.000 = 155.000 đồng`. Đơn được chuyển đến bếp, sau đó thu ngân thanh toán và doanh thu được ghi nhận đúng ca.
 
-Các bước kiểm tra: (1) xác minh QR ánh xạ A03/CN01; (2) gửi lại thao tác đặt món để kiểm tra không sinh đơn trùng; (3) chọn món/số lượng và xác nhận tổng; (4) giả lập món bị ngừng bán trước xác nhận để kiểm tra từ chối/cập nhật; (5) xác nhận bếp nhận đúng món, số lượng, bàn; (6) thanh toán 155.000; (7) gửi yêu cầu thanh toán lần hai để xác minh không ghi đôi; (8) đối chiếu báo cáo/ca chỉ ghi nhận một lần; (9) quản lý CN01 lọc review và xác minh review CN02 không xuất hiện. Tên món, giá và tổng tiền do đề bài cung cấp; quy tắc idempotency, thời điểm khóa giá và ca cần TV1–TV4 xác nhận.
+Các bước kiểm tra dự kiến: (1) xác minh QR mở đúng ngữ cảnh HC/A03; (2) gửi lại thao tác đặt món để kiểm tra không sinh đơn trùng; (3) chọn món/số lượng và xác nhận tổng; (4) giả lập món bị ngừng bán trước xác nhận để kiểm tra từ chối/cập nhật; (5) xác nhận bếp nhận đúng món, số lượng, bàn; (6) thanh toán 155.000; (7) gửi yêu cầu thanh toán lần hai để xác minh không ghi đôi; (8) đối chiếu báo cáo/ca chỉ ghi nhận một lần; (9) quản lý lọc review và xác minh dữ liệu sai chi nhánh/kỳ không xuất hiện. Test Plan, AI Evaluation và prototype dùng mã HC/TK theo dữ liệu fixture chung; mã món/giá và ID/ngày review được giữ nhất quán, còn nội dung review của từng AI case là input riêng cho tình huống đó. Tên món, giá và tổng tiền lấy từ dữ liệu mẫu trong dự án; quy tắc idempotency, thời điểm khóa giá và ca cần TV1–TV4 xác nhận. Đây là kịch bản kế hoạch, chưa thực thi.
 
 ## 6. Môi trường và dữ liệu kiểm thử
 
@@ -50,7 +50,11 @@ Môi trường, framework, DB, trình duyệt, phiên bản OS và cách cấp t
 
 ### Fixture tham chiếu M5
 
-Để nối test case với prototype, fixture giả lập CN01 dùng MON-101 Mì xào bò 65.000đ, MON-102 Cơm gà nướng 59.000đ, MON-103 Trà tắc 25.000đ (đều có thuộc tính không cay ở fixture); MON-104 Lẩu cay 129.000đ dùng thử bộ lọc cay. CN02 có MON-202 Bún bò 62.000đ. Đây là dữ liệu demo, không phải xác nhận menu/giá kinh doanh. Review CN01 kỳ 12/2026 gồm RV-001..RV-003 phản ánh chờ lâu và RV-004 ghi không gian sạch; CN02 có RV-201; CN01 kỳ 11/2026 rỗng. Bộ AI-01/06/07/08 tham chiếu các fixture tương ứng. Dị ứng, injection và JSON sai là payload test riêng trong AI-04/09/10.
+#### Fixture demo trong prototype và fixture từng AI case
+
+**Fixture demo prototype hiện tại** (`prototype/index.html`): menu HC gồm MON-101 Mì xào bò 65.000đ, MON-102 Cơm gà nướng 59.000đ, MON-103 Trà tắc 25.000đ (đều có thuộc tính không cay) và MON-104 Lẩu cay 129.000đ; menu TK có MON-202 Bún bò 62.000đ. Review HC/12-2026 gồm RV-001..RV-003 (thời gian chờ) và RV-004 (không gian); TK/12-2026 có RV-201; HC/11-2026 có RV-803 (ngoài kỳ khi lọc tháng 12); TK/11-2026 rỗng. Đây là dữ liệu demo cục bộ, không phải menu/giá/review kinh doanh và không phải kết quả kiểm thử.
+
+**Fixture trong từng AI case** (`ai-eval-set.json`) là input riêng theo tình huống, dùng cùng mã chi nhánh HC/TK của fixture prototype. AI-08 dùng RV-001 (HC/12), RV-201 (TK/12) và RV-803 (HC/11); khi lọc HC tháng 12, RV-803 bị loại do ngày 30/11/2026. Các case giữ trạng thái Not Run. Payload dị ứng, injection và JSON sai là dữ liệu riêng của AI-04/09/10.
 
 ## 7. Tiêu chí bắt đầu/kết thúc
 
