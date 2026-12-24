@@ -1,4 +1,4 @@
-# FS – M4 THANH TOÁN VÀ BÁO CÁO DOANH THU CA
+# FS – M4 THANH TOÁN VÀ BÁO CÁO CA
 
 | Thông tin | Nội dung |
 |---|---|
