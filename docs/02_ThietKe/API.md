@@ -1,143 +1,126 @@
-# Tài liệu API
+# TÀI LIỆU API – MODULE M4 THANH TOÁN VÀ BÁO CÁO CA
 
-Người viết: Phan Quế Trâm (TV4 - Backend + DevOps). API dưới đây là hợp đồng đề xuất cho M4; mọi API nội bộ dùng cơ chế xác thực chung của DineFlow. Lỗi thống nhất dạng `{ "loi": "Thông báo lỗi" }`.
+**Người viết:** Phan Quế Trâm (TV4 – Backend + DevOps)
+
+Mọi API trả về JSON. Lỗi luôn có dạng `{ "loi": "<thông báo tiếng Việt>" }` với mã HTTP 400 (dữ liệu sai), 401 (chưa đăng nhập), 403 (không có quyền), 404 (không tìm thấy), 409 (xung đột nghiệp vụ), 500 (lỗi hệ thống). API nội bộ cần cookie `dineflow_session` từ đăng nhập.
 
 ## 1. Tổng hợp API
+
 | Method | Đường dẫn | Mô tả | Quyền | Module |
 |---|---|---|---|---|
-| POST | `/api/thanh-toan` | Ghi nhận thanh toán | THU_NGAN | M4 |
-| GET | `/api/thanh-toan/{maDon}` | Xem thanh toán của đơn | THU_NGAN cùng chi nhánh, QUAN_LY cùng chi nhánh, CHU_CHUOI | M4 |
-| GET | `/api/bao-cao/doanh-thu/ca` | Báo cáo theo ngày và ca | QUAN_LY, CHU_CHUOI | M4 |
-| GET | `/api/bao-cao/doanh-thu/chi-nhanh` | Doanh thu từng chi nhánh | CHU_CHUOI | M4 |
-| GET | `/api/bao-cao/doanh-thu/tong-quan` | Tổng doanh thu toàn chuỗi | CHU_CHUOI | M4 |
+| POST | `/api/don/{maDon}/thanh-toan` | Ghi nhận thanh toán cho đơn hàng | THU_NGAN | M4 |
+| GET | `/api/bao-cao/doanh-thu/ca?caId=` | Báo cáo doanh thu theo ca và phương thức thanh toán | QUAN_LY, CHU_CHUOI | M4 |
 
 ## 2. Nguyên tắc tích hợp
-- Module order tạo đơn và lưu chi tiết món, bàn, tổng tiền.
-- M4 nhận mã đơn để tìm đơn đã có.
-- Backend tự lấy `tongTien`, `chiNhanhId`, `trangThaiDon`, `daThanhToan`.
-- Không nhận danh sách món/tổng tiền từ client để tạo lại đơn.
-- Khi thanh toán thành công, M4 ghi THANH_TOAN và cập nhật trạng thái thanh toán trong transaction.
+
+- Module đơn hàng tạo đơn và lưu thông tin món, bàn, chi nhánh, tổng tiền.
+- M4 nhận mã đơn để tìm đơn hàng đã có.
+- Backend tự lấy tổng tiền và chi nhánh từ đơn hàng, không nhận tổng tiền do client gửi.
+- Khi thanh toán thành công, M4 ghi nhận giao dịch thanh toán và cập nhật trạng thái thanh toán của đơn.
+- Doanh thu được ghi nhận vào ca đang mở của chi nhánh tại thời điểm thanh toán.
 
 ## 3. Chi tiết API
 
 ### API 1 – Ghi nhận thanh toán
-**POST** `/api/thanh-toan`
 
-Quyền: `THU_NGAN`, chỉ thanh toán đơn thuộc chi nhánh của tài khoản.
+**POST** `/api/don/{maDon}/thanh-toan`
 
-Tiền mặt:
-```json
-{ "maDon": "DF-HC-261222-001", "phuongThuc": "TIEN_MAT" }
-```
+**Quyền:** `THU_NGAN`, chỉ được thanh toán đơn thuộc chi nhánh của tài khoản.
 
-Chuyển khoản:
-```json
-{ "maDon": "DF-HC-261222-002", "phuongThuc": "CHUYEN_KHOAN", "maGiaoDich": "FT26354123456" }
-```
+**Request – Tiền mặt:**
 
-Backend không tin `soTien` do client gửi; số tiền lấy từ đơn hàng.
-
-HTTP 201:
 ```json
 {
-  "thanhCong": true,
-  "thongBao": "Thanh toán thành công",
-  "duLieu": {
+  "phuongThuc": "TIEN_MAT"
+}
+```
+
+**Request – Chuyển khoản:**
+
+```json
+{
+  "phuongThuc": "CHUYEN_KHOAN",
+  "maGiaoDich": "FT26354123456"
+}
+```
+
+Backend tự lấy số tiền từ đơn hàng, không nhận `soTien` từ client.
+
+**HTTP 201 – Thành công:**
+
+```json
+{
+  "thanhToan": {
     "id": 1,
     "maDon": "DF-HC-261222-001",
     "phuongThuc": "TIEN_MAT",
     "soTien": 155000,
-    "createdAt": "2026-12-22T11:30:00+07:00"
-  }
-}
-```
-
-Lỗi: 400 dữ liệu sai; 401 chưa đăng nhập; 403 sai quyền/chi nhánh; 404 không tìm thấy đơn; 409 đã thanh toán/đơn hủy; 422 thiếu mã giao dịch; 500 lỗi hệ thống.
-
-### API 2 – Xem thanh toán
-**GET** `/api/thanh-toan/{maDon}`
-
-HTTP 200:
-```json
-{
-  "thanhCong": true,
-  "duLieu": {
-    "maDon": "DF-HC-261222-001",
-    "phuongThuc": "TIEN_MAT",
-    "soTien": 155000,
     "maGiaoDich": null,
-    "nguoiThu": "Nguyễn Văn A",
     "createdAt": "2026-12-22T11:30:00+07:00"
   }
 }
 ```
 
-Lỗi: 401, 403, 404.
+**Lỗi:**
+- `400`: Dữ liệu không hợp lệ; thiếu mã giao dịch khi chuyển khoản.
+- `401`: Chưa đăng nhập.
+- `403`: Không có quyền hoặc đơn không thuộc chi nhánh được phép truy cập.
+- `404`: Không tìm thấy đơn hàng.
+- `409`: Đơn đã thanh toán hoặc đã bị hủy.
+- `500`: Lỗi hệ thống.
 
-### API 3 – Báo cáo doanh thu ca
-**GET** `/api/bao-cao/doanh-thu/ca?ngay=2026-12-22&ca=CA_SANG`
+### API 2 – Báo cáo doanh thu ca
 
-Tham số: `ngay` bắt buộc; `ca` là `CA_SANG` hoặc `CA_TOI`; `chiNhanhId` chỉ dành cho chủ chuỗi. Quản lý luôn lấy chi nhánh từ tài khoản.
+**GET** `/api/bao-cao/doanh-thu/ca?caId=1`
 
-HTTP 200:
+**Quyền:** `QUAN_LY`, `CHU_CHUOI`.
+
+**Tham số:**
+- `caId`: Mã ca cần xem báo cáo.
+- Quản lý chỉ xem báo cáo thuộc chi nhánh của mình.
+- Chủ chuỗi có thể xem báo cáo theo chi nhánh và ca.
+
+**HTTP 200 – Thành công:**
+
 ```json
 {
-  "thanhCong": true,
-  "duLieu": {
-    "ngay": "2026-12-22",
-    "ca": "CA_SANG",
-    "maChiNhanh": "HC",
-    "tongDoanhThu": 240000,
-    "soDonThanhToan": 2,
-    "tienMat": 155000,
-    "chuyenKhoan": 85000
-  }
-}
-```
-Không có giao dịch: các chỉ tiêu bằng 0, thông báo `Chưa có giao dịch`.
-
-### API 4 – Báo cáo theo chi nhánh
-**GET** `/api/bao-cao/doanh-thu/chi-nhanh?tuNgay=2026-12-01&denNgay=2026-12-22`
-
-Quyền: `CHU_CHUOI`. Ngày kết thúc được tính trọn ngày.
-
-HTTP 200:
-```json
-{
-  "thanhCong": true,
-  "duLieu": [
-    { "maChiNhanh": "HC", "tongDoanhThu": 5000000, "soDonThanhToan": 50 },
-    { "maChiNhanh": "TK", "tongDoanhThu": 4200000, "soDonThanhToan": 42 },
-    { "maChiNhanh": "ST", "tongDoanhThu": 3800000, "soDonThanhToan": 38 }
-  ]
+  "caId": 1,
+  "maChiNhanh": "HC",
+  "tongDoanhThu": 240000,
+  "soDonThanhToan": 2,
+  "tienMat": 155000,
+  "chuyenKhoan": 85000
 }
 ```
 
-### API 5 – Tổng quan toàn chuỗi
-**GET** `/api/bao-cao/doanh-thu/tong-quan?tuNgay=2026-12-01&denNgay=2026-12-22`
+**Trường hợp không có giao dịch:**
 
-Quyền: `CHU_CHUOI`.
-
-HTTP 200:
 ```json
 {
-  "thanhCong": true,
-  "duLieu": {
-    "tongDoanhThu": 13000000,
-    "soDonThanhToan": 130,
-    "tienMat": 8000000,
-    "chuyenKhoan": 5000000,
-    "soChiNhanh": 3
-  }
+  "caId": 1,
+  "maChiNhanh": "HC",
+  "tongDoanhThu": 0,
+  "soDonThanhToan": 0,
+  "tienMat": 0,
+  "chuyenKhoan": 0,
+  "thongBao": "Chưa có giao dịch"
 }
 ```
+
+**Lỗi:**
+- `400`: Mã ca không hợp lệ.
+- `401`: Chưa đăng nhập.
+- `403`: Không có quyền xem báo cáo ca.
+- `404`: Không tìm thấy ca.
+- `500`: Lỗi hệ thống.
 
 ## 4. Quy tắc xử lý chung
-1. Kiểm tra đăng nhập/vai trò ở backend.
-2. Không tin chi nhánh client gửi; lấy từ tài khoản.
-3. Không tin tổng tiền client gửi; lấy từ DON_HANG.
-4. Chỉ thanh toán đơn tồn tại, chưa hủy, chưa thanh toán.
+
+1. Kiểm tra đăng nhập và vai trò người dùng ở backend.
+2. Kiểm tra quyền truy cập chi nhánh; quản lý chỉ xem dữ liệu chi nhánh của mình.
+3. Không tin tổng tiền do client gửi; lấy tổng tiền từ đơn hàng đã lưu.
+4. Chỉ thanh toán đơn tồn tại, chưa bị hủy và chưa thanh toán.
 5. Chuyển khoản phải có mã giao dịch.
-6. Ghi THANH_TOAN và cập nhật đơn trong cùng transaction.
-7. Chống trùng bằng unique constraint theo `donHangId`.
-8. Báo cáo chỉ tính thanh toán thành công theo `createdAt`, múi giờ UTC+7.
+6. Ghi nhận thanh toán và cập nhật trạng thái đơn trong cùng một transaction.
+7. Mỗi đơn chỉ có một giao dịch thanh toán thành công; không ghi nhận doanh thu trùng khi xác nhận lại.
+8. Doanh thu được tính từ các giao dịch thanh toán thành công thuộc ca được chọn, phân tách theo tiền mặt và chuyển khoản.
