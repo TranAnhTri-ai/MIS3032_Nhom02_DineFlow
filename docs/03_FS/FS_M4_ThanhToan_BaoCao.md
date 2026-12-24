@@ -4,7 +4,7 @@
 |---|---|
 | Người viết | Phan Quế Trâm (VT4 – Backend + DevOps) |
 | Phiên bản | 1.0 – Báo cáo lần 1 |
-| Module | M4 – Thanh toán và báo cáo doanh thu ca |
+| Module | M4 – Thanh toán và báo cáo  ca |
 | Màn hình | Thanh toán trong Chi tiết đơn; Báo cáo doanh thu ca |
 | User Story | US-M4-01, US-M4-02 |
 | Yêu cầu liên quan | REQ-07, REQ-08 |
