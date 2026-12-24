@@ -1,0 +1,39 @@
+# AI USAGE LOG – TÔN THẤT NHẬT TÂN (VT3 UI/UX + FRONTEND, M3)
+
+**Ngày ghi log:** 22/12/2026; bổ sung hoạt động ngày 23–24/12/2026.
+
+Ghi nhận các hoạt động sử dụng ChatGPT hỗ trợ quá trình phân tích, thiết kế giao diện và hoàn thiện tài liệu cá nhân thuộc module M3 – Gọi món qua QR và màn hình bếp. Nội dung tự đánh giá và kiểm tra thủ công cần sinh viên xác nhận trước khi nộp.
+
+| Ngày | Công việc | Công cụ AI | Prompt sử dụng (tóm tắt) | Kết quả AI tạo ra | Cách kiểm tra | Lỗi/hạn chế phát hiện | Cách chỉnh sửa | Bằng chứng |
+|---|---|---|---|---|---|---|---|---|
+| 22/12/2026 | Rà soát yêu cầu và đầu việc cá nhân VT3 | ChatGPT | Hỗ trợ xác định các tài liệu và sản phẩm cần hoàn thành theo vai trò VT3 – UI/UX + Frontend, module M3 | Danh sách các đầu việc gồm User Stories, Acceptance Criteria, Design System, Prototype, FS, Test Cases, Code và AI Usage Log | Đối chiếu với bảng phân công nhóm và yêu cầu báo cáo của giảng viên | Cần phân biệt rõ phạm vi M3 với các module khác để tránh đưa chức năng không thuộc trách nhiệm cá nhân | Giới hạn nội dung vào luồng gọi món qua QR và xử lý đơn tại bếp; không đưa thanh toán, báo cáo ca vào phạm vi thiết kế M3 | Lịch sử hội thoại ChatGPT ngày 22/12/2026; tài liệu phân công nhóm |
+| 22/12/2026 | Hoàn thiện Design System v1 | ChatGPT | Rà soát nội dung Design System, điều chỉnh màu chủ đạo, màu nền, font chữ, nút bấm, form, thẻ món và trạng thái đơn hàng | Đề xuất chuẩn hóa Design System v1 với màu cam chủ đạo #EA580C, cam đậm #C2410C, cam nhạt #FFF1E8, font Inter và các quy tắc giao diện | Đối chiếu các thông số màu sắc, kích thước và thành phần với tài liệu Design System đang xây dựng | Một số nội dung chưa thống nhất giữa Design System và Prototype; màu trạng thái đơn hàng ban đầu chưa có mã màu cụ thể; tên class CSS cần đồng bộ | Bổ sung mã màu cụ thể cho từng trạng thái: Mới, Đang chế biến, Hoàn thành, Đã phục vụ và Đã hủy; rà soát tên class và màu nền để thống nhất | Lịch sử hội thoại ChatGPT; `Design_System_v1_DineFlow_M3` |
+| 22/12/2026 | Xây dựng prompt tạo Prototype bằng Figma AI | ChatGPT và Figma AI | Yêu cầu hỗ trợ soạn prompt dựa trên Project Context, User Stories M3 và Design System v1 để tạo giao diện khách hàng và nhân viên bếp | Prompt mô tả các màn hình thực đơn, chi tiết món, giỏ hàng, xác nhận gọi món, theo dõi đơn, bảng điều phối bếp và chi tiết đơn bếp | Đối chiếu các màn hình được đề xuất với User Stories M3 và luồng nghiệp vụ gọi món | Cần cung cấp đầy đủ dữ liệu đầu vào cho Figma AI; file `project-context.md` không mặc nhiên có sẵn trong dự án | Xác định các tài liệu cần đính kèm gồm bối cảnh dự án, User Stories M3, Design System và mô tả luồng nghiệp vụ; trường hợp chưa có Project Context thì tạo mới hoặc sử dụng thông tin dự án đã thống nhất | Lịch sử hội thoại ChatGPT; prompt sử dụng với Figma AI; tài liệu Prototype |
+| 22/12/2026 | Rà soát nội dung và cấu trúc Prototype | ChatGPT và Figma AI | Yêu cầu kiểm tra Prototype, giải thích các đường dẫn màn hình và đề xuất điều chỉnh tên màn hình, ảnh minh chứng | Đề xuất danh sách màn hình phù hợp với M3, cách đặt tên ảnh và cách mô tả đường dẫn chức năng | Đối chiếu tên màn hình và chức năng với Prototype thực tế | Một số đường dẫn được AI đề xuất chỉ là ví dụ, chưa chắc đã tồn tại trong code; một số tên ảnh và màn hình chưa đúng với nghiệp vụ M3 | Phân biệt đường dẫn đề xuất với route đã triển khai; thay tên màn hình và ảnh minh chứng theo chức năng thực tế | Lịch sử hội thoại ChatGPT; tài liệu Prototype; thư mục `hinh` |
+| 23/12/2026 | Tinh gọn Prototype do Figma AI tạo nhiều màn hình | ChatGPT và Figma AI | Yêu cầu phân tích kết quả Figma AI khi xuất hiện nhiều màn hình trùng lặp và đề xuất prompt để sắp xếp lại | Đề xuất chia Prototype thành nhóm giao diện khách hàng, giao diện nhân viên bếp và nhóm trạng thái phụ; mỗi chức năng chính giữ một màn hình hoàn chỉnh | Quan sát và đối chiếu kết quả Prototype do Figma AI tạo với danh sách chức năng M3 | Có nhiều màn hình lặp lại để biểu diễn các trạng thái; loading, empty và error bị tách thành nhiều màn hình độc lập | Soạn prompt yêu cầu tinh gọn, loại bỏ màn hình trùng lặp, chuyển trạng thái phụ thành component hoặc variant và giữ luồng nghiệp vụ chính | Lịch sử hội thoại ChatGPT ngày 23/12/2026; file Prototype được cung cấp để rà soát |
+| 23/12/2026 | Rà soát danh mục tài liệu cá nhân | ChatGPT | Yêu cầu kiểm tra danh sách file hiện có và xác định các tài liệu đã có, còn thiếu theo yêu cầu cá nhân VT3 | Bảng đối chiếu các tài liệu gồm Prototype, Design System, AI Usage Log, FS, README, Test Cases, User Stories và thư mục hình ảnh | Đối chiếu tên file trong thư mục cá nhân với danh sách đầu ra cần nộp | Chỉ nhìn tên file chưa thể xác nhận nội dung đã đầy đủ; chưa có minh chứng rõ ràng về code chạy được và commit GitHub | Đề xuất kiểm tra nội dung từng tài liệu, kết quả thực thi test và bổ sung minh chứng code/GitHub | Ảnh chụp thư mục tài liệu cá nhân ngày 23/12/2026; lịch sử hội thoại ChatGPT |
+| 23/12/2026 | Sắp xếp cấu trúc thư mục hồ sơ VT3 | ChatGPT | Yêu cầu đề xuất cách phân loại tài liệu theo các giai đoạn phân tích, thiết kế, Prototype, triển khai, kiểm thử và bàn giao | Đề xuất cấu trúc thư mục gồm `01_Analysis_Design`, `02_Prototype`, `03_Implementation`, `04_Testing` và `05_Release` | Đối chiếu từng tên file hiện có với chức năng và nội dung tài liệu | Một số file có thể cần phân loại khác nhau tùy định dạng thực tế, ví dụ Prototype dạng thiết kế và Prototype dạng code | Đề xuất chuyển từng tài liệu vào thư mục phù hợp; giữ nguyên tên file nếu nhóm hoặc giảng viên đã quy định | Lịch sử hội thoại ChatGPT; ảnh chụp thư mục cá nhân |
+| 24/12/2026 | Tổng hợp AI Usage Log cá nhân | ChatGPT | Yêu cầu tổng hợp lịch sử prompt và các hoạt động AI đã hỗ trợ trong quá trình thực hiện M3; tham khảo mẫu AI Usage Log của thành viên VT5 | Bảng nhật ký sử dụng AI có các cột ngày, công việc, công cụ, prompt, kết quả, cách kiểm tra, hạn chế, cách chỉnh sửa và bằng chứng | Đối chiếu nội dung nhật ký với các hoạt động đã trao đổi và tài liệu cá nhân hiện có | Không có bản ghi nguyên văn toàn bộ prompt và chưa có bằng chứng xác nhận mọi thao tác thiết kế, code hoặc kiểm thử đã hoàn thành | Ghi nội dung prompt ở dạng tóm tắt; phân biệt kết quả AI đề xuất với kết quả đã được sinh viên kiểm tra; không tự ghi nhận các hoạt động chưa có bằng chứng | Lịch sử hội thoại ChatGPT; các tài liệu M3 hiện có |
+
+## 3. Đánh giá và trách nhiệm của cá nhân
+
+**Nội dung AI hỗ trợ:**
+- Hỗ trợ hệ thống hóa yêu cầu và phạm vi chức năng M3.
+- Gợi ý chỉnh sửa và chuẩn hóa Design System v1.
+- Hỗ trợ soạn prompt để Figma AI tạo giao diện Prototype.
+- Phân tích các màn hình trùng lặp và đề xuất tinh gọn giao diện.
+- Hỗ trợ rà soát, phân loại và sắp xếp tài liệu cá nhân.
+
+**Hạn chế trong quá trình sử dụng:**
+- Một số đề xuất của AI cần được đối chiếu với yêu cầu thực tế của dự án.
+- Figma AI có thể tạo màn hình trùng lặp hoặc chưa đúng phạm vi chức năng.
+- Đường dẫn và tên class CSS do AI đề xuất không mặc nhiên là cấu trúc đã tồn tại trong code.
+- Kết quả thiết kế do AI tạo không thay thế việc kiểm tra prototype, triển khai code và thực thi test.
+
+**Trách nhiệm của sinh viên:**
+
+Tôn Thất Nhật Tân chịu trách nhiệm kiểm tra nội dung do AI đề xuất, chỉnh sửa thiết kế theo Design System của DineFlow, đối chiếu với User Stories và Acceptance Criteria M3, kiểm tra tính phù hợp của các màn hình và bổ sung bằng chứng thực tế trước khi nộp báo cáo.
+
+**Kết luận:** ChatGPT được sử dụng như công cụ hỗ trợ phân tích, thiết kế và hoàn thiện tài liệu. Figma AI được sử dụng để hỗ trợ tạo giao diện Prototype theo prompt. Sinh viên chịu trách nhiệm về việc lựa chọn, chỉnh sửa, xác minh và hoàn thiện sản phẩm cuối cùng.
+
+**Trạng thái xác nhận:** Sinh viên cần rà soát lại từng dòng, bổ sung bằng chứng tương ứng và xác nhận các hoạt động kiểm tra thủ công trước khi nộp.
